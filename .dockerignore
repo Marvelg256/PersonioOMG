@@ -1,0 +1,9 @@
+node_modules
+.personiomg-data
+.env
+.git
+.dev.vars*
+.wrangler
+.env*
+pilot.env
+*.log

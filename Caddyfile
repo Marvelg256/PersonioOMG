@@ -1,0 +1,8 @@
+{$PILOT_DOMAIN} {
+  basic_auth {
+    {$PILOT_USER} {$PILOT_PASSWORD_HASH}
+  }
+  reverse_proxy app:4173 {
+    header_up -Authorization
+  }
+}

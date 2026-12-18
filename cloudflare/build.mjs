@@ -1,0 +1,11 @@
+import { mkdir, copyFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = resolve(root, 'cloudflare/public');
+await mkdir(output, { recursive: true });
+const files = ['index.html', 'privacy.html', 'app.js', 'storage.js', 'styles.css', 'service-worker.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+for (const file of files) await copyFile(resolve(root, file), resolve(output, file));
+await mkdir(resolve(root, 'cloudflare/migrations'), { recursive: true });
+await copyFile(resolve(root, 'cloudflare/schema.sql'), resolve(root, 'cloudflare/migrations/0001_initial.sql'));
+await writeFile(resolve(output, '_headers'), '/service-worker.js\n  Cache-Control: no-cache\n');

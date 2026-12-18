@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="PersonioOMG helps you keep your important commitments visible and recover when plans change.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PersonioOMG">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=27">
+  <title>PersonioOMG — your day, your pace</title>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="#today" aria-label="PersonioOMG home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M8 19l3-14M10 10c2-5 8-5 7 0s-5 7-8 5"/></svg></span><span>personio<span class="brand-omg">OMG</span></span></a>
+      <div class="topbar-actions"><span class="sync-state" id="sync-state"><i></i><span>Saved on this device</span></span><button class="avatar" id="profile-button" aria-label="Open settings">A</button></div>
+    </header>
+
+    <main class="main-content">
+      <section class="view active" id="view-today" aria-labelledby="today-heading">
+        <aside class="first-steps hidden" id="first-steps" aria-labelledby="first-steps-title">
+          <div class="first-steps-top"><span class="eyebrow">WELCOME TO PERSONIOOMG</span><button type="button" id="dismiss-welcome" aria-label="Dismiss welcome">×</button></div>
+          <h2 id="first-steps-title">Keep what matters in view.</h2>
+          <p>Capture a commitment from any part of your life. When you return, choose your next step and keep a record of what happened.</p>
+          <button type="button" class="primary-button" data-view="capture">Add your first commitment <span>→</span></button>
+          <button type="button" class="welcome-skip" id="welcome-later">Explore for now</button>
+        </aside>
+        <div class="welcome-row"><div><p class="eyebrow" id="today-date">YOUR DAY · YOUR PACE</p><h1 id="today-heading">Good morning<span class="sun-dot">.</span></h1><p class="intro">Let’s keep a few important things close.</p></div><div class="day-orbit" aria-hidden="true"><span>✳</span></div></div>
+        <div class="focus-card" id="focus-card"><div class="focus-copy"><span class="focus-kicker"><span class="sparkle">✦</span> A GOOD PLACE TO START</span><h2 id="focus-title">Your next useful step</h2><p id="focus-subtitle">Choose a commitment to bring into focus.</p></div><button class="focus-action" id="focus-action" aria-label="Open next commitment">↗</button><div class="focus-decoration" aria-hidden="true"></div></div>
+        <div class="section-heading"><div><p class="eyebrow">ON YOUR MIND TODAY</p><h2>Today’s commitments</h2></div><span class="count-pill" id="today-count">0</span></div>
+        <div class="commitment-list" id="today-list"></div>
+        <div class="empty-state hidden" id="today-empty"><div class="empty-orbit">✿</div><h3>A little breathing room</h3><p>Nothing planned for today. Add something when you’re ready.</p><button class="text-button" data-view="capture">Add a commitment <span>↗</span></button></div>
+        <button class="add-button" data-view="capture"><span class="add-plus">＋</span><span>Add a commitment</span><span class="add-hint">Make space for it</span></button>
+        <button class="day-review-link" id="today-review-link" type="button">Review or close today <span>→</span></button>
+        <div class="keep-visible-wrap" id="keep-visible-wrap"><div class="section-heading small-gap"><div><p class="eyebrow">STAYING IN VIEW</p><h2>Keep close</h2></div><span class="soft-label">No fixed time</span></div><div id="keep-visible-list"></div></div>
+      </section>
+
+      <section class="view" id="view-capture" aria-labelledby="capture-heading">
+        <button class="back-link" data-view="today"><span>←</span> Today</button>
+        <div class="capture-heading"><p class="eyebrow" id="capture-kicker">QUICK CAPTURE</p><h1 id="capture-heading">What do you want<br>to keep close?</h1><p class="intro" id="capture-intro">Write it in your own words. The details can wait.</p></div>
+        <form id="capture-form">
+          <button class="example-prompt" type="button" id="demo-wash"><span class="example-sparkle">✦</span><span><strong>Fill an example</strong><small>Wash clothes · only saved if you choose Save</small></span><span class="example-arrow">↗</span></button>
+          <label class="sr-only" for="commitment-title">Commitment</label>
+          <textarea id="commitment-title" maxlength="120" rows="2" placeholder="e.g. Keep transport money safe" required></textarea>
+          <div class="field-heading"><span class="eyebrow">WHAT KIND OF COMMITMENT?</span><span class="optional">Choose one</span></div>
+          <div class="type-grid" role="group" aria-label="Commitment type">
+            <button type="button" class="type-card selected" data-type="action" aria-pressed="true"><span class="type-icon icon-action"><span>↗</span></span><span class="type-copy"><strong>Action</strong><small>Something to do</small></span><span class="type-check">✓</span></button>
+            <button type="button" class="type-card" data-type="guardrail" aria-pressed="false"><span class="type-icon icon-guardrail"><span>◉</span></span><span class="type-copy"><strong>Guardrail</strong><small>Something to protect</small></span><span class="type-check">✓</span></button>
+            <button type="button" class="type-card" data-type="remember" aria-pressed="false"><span class="type-icon icon-remember"><span>✳</span></span><span class="type-copy"><strong>Keep in mind</strong><small>A thought to revisit</small></span><span class="type-check">✓</span></button>
+            <button type="button" class="type-card" data-type="practice" aria-pressed="false"><span class="type-icon icon-practice"><span>↻</span></span><span class="type-copy"><strong>Practice</strong><small>Something to return to</small></span><span class="type-check">✓</span></button>
+          </div>
+          <div class="capture-extra">
+            <label for="commitment-when" class="eyebrow">WHEN SHOULD IT COME BACK?</label>
+            <select id="commitment-when"><option value="today">Today</option><option value="week">This week</option><option value="date">Choose a date</option><option value="inbox">No time yet — keep in Inbox</option></select>
+            <div id="week-date-field" class="week-date-field hidden"><label for="commitment-date" class="eyebrow">CHOOSE A DAY</label><input id="commitment-date" type="date" aria-describedby="week-date-help"><small id="week-date-help">Choose when to return to this commitment.</small></div>
+            <details class="capture-details" id="capture-details">
+              <summary>Time, reminders and notes <span>Optional</span></summary>
+            <div id="today-schedule-fields">
+              <label for="commitment-time" class="eyebrow time-label">WHEN DO YOU WANT TO START?</label>
+              <div class="time-input-row"><span class="time-glyph">◷</span><input id="commitment-time" type="time"><span class="time-suffix">Start by</span></div>
+              <div class="reminder-preview" id="reminder-preview"><span class="preview-icon">✦</span><div class="preview-copy"><strong id="preview-title">Choose a start-by time to preview your check-in.</strong><span>“Ready to start? Do it, adjust your plan, or keep it visible.”</span></div><button type="button" class="preview-button" id="preview-reminder" disabled>Preview</button></div>
+              <label class="notification-choice"><input id="device-notification" type="checkbox"><span class="notification-check"></span><span><strong>Show a device notification too</strong><small>Ask permission only when you turn this on</small></span></label>
+              <p class="reminder-note" id="reminder-availability" role="status">In-app check-ins work while PersonioOMG is open. Closed-app notifications require supported push and a connected scheduling service.</p>
+            </div>
+            <label for="commitment-note" class="eyebrow note-label">A NOTE TO YOURSELF <span class="optional">Optional</span></label>
+            <input id="commitment-note" type="text" maxlength="160" placeholder="Anything that will help you start?">
+            </details>
+          </div>
+          <button class="primary-button capture-submit" type="submit"><span id="capture-submit-label">Save commitment</span><span>↗</span></button>
+        </form>
+      </section>
+
+      <section class="view" id="view-review" aria-labelledby="review-heading">
+        <div class="review-top"><p class="eyebrow">A MOMENT TO REFLECT</p><span class="review-flower">✿</span></div>
+        <h1 id="review-heading">Your day, gently<br>in review.</h1><p class="intro" id="review-intro">A clear picture of what happened. No score, no judgement.</p>
+        <div class="review-periods" role="group" aria-label="Choose report period"><button type="button" data-period="today" class="selected" aria-pressed="true">Today</button><button type="button" data-period="week" aria-pressed="false">This week</button><button type="button" data-period="month" aria-pressed="false">This month</button><button type="button" data-period="custom" aria-pressed="false">Choose date</button></div>
+        <div class="review-custom-date hidden" id="review-custom-date-wrap"><label for="review-custom-date" class="eyebrow">REPORT FOR THIS DATE</label><input id="review-custom-date" type="date"></div>
+        <div class="review-summary"><div class="summary-heading"><span class="eyebrow" id="review-summary-heading">TODAY’S COMMITMENTS</span><span class="summary-date" id="review-date"></span></div><div class="summary-total"><strong id="review-total">0</strong><span>commitments<br>in this period</span></div><div class="summary-breakdown" id="review-breakdown"></div><div class="summary-legend" id="review-legend"></div><p class="review-progress" id="review-progress"></p></div>
+        <div class="section-heading"><div><p class="eyebrow">IN THIS REPORT</p><h2>Commitments</h2></div></div><div id="review-all-list"></div>
+        <div class="section-heading"><div><p class="eyebrow">STILL WITH YOU</p><h2>Carry forward</h2></div></div><div id="review-open-list"></div>
+        <div class="reflection-box" id="reflection-box"><span class="reflection-icon">✦</span><div><strong>What helped or got in the way?</strong><p>A small note can help you understand your own rhythm.</p><textarea id="reflection-note" aria-label="Daily reflection" rows="2" placeholder="A note for yourself (optional)"></textarea></div></div>
+        <div class="day-close-note hidden" id="day-close-note" role="status"></div>
+        <button class="day-review-link hidden" id="reopen-day" type="button">Reopen day to update review</button>
+        <button class="primary-button" id="close-review">Close the day <span>→</span></button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-view="today"><span class="nav-icon">⌂</span><span>Today</span></button><button class="nav-item nav-capture" data-view="capture"><span class="nav-icon">＋</span><span>Capture</span></button><button class="nav-item" data-view="review"><span class="nav-icon">◷</span><span>Review</span></button></nav>
+  </div>
+
+  <dialog class="commitment-dialog" id="commitment-dialog" aria-labelledby="dialog-title"><form method="dialog" class="dialog-close-row"><button class="close-button" aria-label="Close">×</button></form><div class="dialog-icon" id="dialog-icon">✦</div><p class="eyebrow" id="dialog-type-label">COMMITMENT</p><h2 id="dialog-title"></h2><p class="dialog-note" id="dialog-note"></p><div class="dialog-actions" id="dialog-actions"></div><details class="activity-history" id="activity-history"><summary>Activity history</summary><ol id="activity-list"></ol></details></dialog>
+  <dialog class="commitment-dialog" id="reschedule-dialog" aria-labelledby="reschedule-title">
+    <form method="dialog" class="dialog-close-row"><button class="close-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">ADJUST YOUR PLAN</p><h2 id="reschedule-title">Choose a new date</h2><p class="dialog-note" id="reschedule-description"></p>
+    <form id="reschedule-form"><label class="eyebrow" for="reschedule-date">PLANNED DATE</label><input type="date" id="reschedule-date" required><label class="eyebrow" for="reschedule-time">START BY (OPTIONAL)</label><input type="time" id="reschedule-time"><button class="primary-button" type="submit">Save new plan →</button></form>
+  </dialog>
+  <dialog class="commitment-dialog data-dialog" id="data-dialog" aria-labelledby="data-dialog-title">
+    <form method="dialog" class="dialog-close-row"><button class="close-button" aria-label="Close">×</button></form>
+    <div class="dialog-icon data-dialog-icon" aria-hidden="true">↗</div><p class="eyebrow">YOUR COMMITMENTS, YOURS</p>
+    <h2 id="data-dialog-title">Your settings</h2><p class="dialog-note">Export includes your commitments, notes, reflection, and activity history. The file stays on the device until you choose where to save it.</p>
+    <div class="data-dialog-actions"><button type="button" class="primary-button" id="export-data">Download a backup <span>↓</span></button><button type="button" class="secondary-button" id="restore-data">Restore from a backup <span>↗</span></button><button type="button" class="secondary-button" id="show-archive">View archive <span>→</span></button><input class="visually-hidden" id="restore-file" type="file" accept=".json,application/json"></div>
+    <p class="data-dialog-footnote">Restore replaces the data on this device after you confirm. Keep a backup somewhere you trust.</p>
+    <button type="button" class="secondary-button" id="recover-previous">Recover previous local copy</button>
+    <button type="button" class="secondary-button" id="recover-before">Recover copy from before last recovery</button>
+    <p class="data-dialog-footnote"><a href="./privacy.html" target="_blank" rel="noopener">Read pilot privacy information ↗</a></p>
+    <div class="offline-status"><strong>Offline access</strong><p id="offline-status" role="status">Checking the app cache…</p></div>
+    <div class="offline-status"><strong>Closed-app notifications</strong><p>Enable push for commitments with a device notification. The scheduling server receives reminder IDs and times. Notifications show a general message.</p><button class="secondary-button" type="button" id="enable-push">Enable push</button><button class="secondary-button" type="button" id="disable-push">Remove push</button><p id="push-status" role="status"></p></div>
+    <form class="reminder-settings" id="reminder-settings">
+      <strong>Reminder preferences</strong>
+      <p>Check-ins run while the app is open. Choose when to pause them.</p>
+      <label><input type="checkbox" id="pause-reminders"> Pause check-ins</label>
+      <label><input type="checkbox" id="quiet-enabled"> Use quiet hours</label>
+      <div class="quiet-times"><label>From <input type="time" id="quiet-start" value="22:00" required></label><label>Until <input type="time" id="quiet-end" value="07:00" required></label></div>
+      <button class="secondary-button" type="submit">Save preferences</button>
+      <p id="reminder-settings-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog class="commitment-dialog" id="archive-dialog" aria-labelledby="archive-title"><form method="dialog" class="dialog-close-row"><button class="close-button" aria-label="Close">×</button></form><p class="eyebrow">YOUR SAVED HISTORY</p><h2 id="archive-title">Archive</h2><p class="dialog-note">Archived commitments stay in your history. Restore one to bring it back.</p><div id="archive-list" class="dialog-actions"></div></dialog>
+  <button type="button" class="pending-checkin hidden" id="pending-checkin">Open waiting check-in</button>
+  <div class="save-warning hidden" id="save-warning" role="alert"><span></span><button type="button" id="rescue-export">Download current work</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="storage-error hidden" id="storage-error" role="alertdialog" aria-modal="true" aria-labelledby="storage-error-title">
+    <div><span class="storage-error-icon" aria-hidden="true">!</span><p class="eyebrow">YOUR SAVED DATA</p><h1 id="storage-error-title">We couldn’t safely open it.</h1><p>Your saved copy has not been replaced. Reload PersonioOMG or update your browser, then try again.</p><button type="button" class="primary-button" onclick="location.reload()">Reload and try again</button><button type="button" class="secondary-button" id="recover-on-error">Try previous local copy</button><p id="recovery-status" role="status"></p></div>
+  </section>
+  <script src="storage.js?v=27"></script>
+  <script src="app.js?v=27"></script>
+</body>
+</html>

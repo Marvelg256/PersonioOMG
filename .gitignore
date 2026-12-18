@@ -1,0 +1,13 @@
+node_modules/
+.personiomg-data/
+.env
+cloudflare/public/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env.*
+!*.env.example
+*.log
+*.zip
+.wrangler/
+pilot.env

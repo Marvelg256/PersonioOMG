@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PERSONIOMG_ORIGIN: https://${PILOT_DOMAIN:?Set PILOT_DOMAIN}
+      PERSONIOMG_VAPID_SUBJECT: ${PILOT_CONTACT:?Set PILOT_CONTACT}
+    volumes:
+      - push_data:/data
+    networks:
+      - pilot
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PILOT_DOMAIN: ${PILOT_DOMAIN:?Set PILOT_DOMAIN}
+      PILOT_USER: ${PILOT_USER:?Set PILOT_USER}
+      PILOT_PASSWORD_HASH: ${PILOT_PASSWORD_HASH:?Set PILOT_PASSWORD_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - pilot
+    depends_on:
+      - app
+networks:
+  pilot:
+volumes:
+  push_data:
+  caddy_data:
+  caddy_config:
